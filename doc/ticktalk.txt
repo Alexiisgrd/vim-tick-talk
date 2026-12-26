@@ -1,0 +1,70 @@
+*ticktalk.txt*  A clock in the status line.
+
+Author:  Alexiisgrd
+License: MIT (see the LICENSE file)
+Requires: Vim 8.0 or later, with the |+timers| feature
+
+==============================================================================
+CONTENTS                                                   *ticktalk-contents*
+
+  1. Introduction ............................ |ticktalk-intro|
+  2. Usage ................................... |ticktalk-usage|
+  3. Options ................................. |ticktalk-options|
+  4. Limits .................................. |ticktalk-limits|
+
+==============================================================================
+1. INTRODUCTION                                               *ticktalk-intro*
+
+A clock in the status line, that moves by itself, even when you do not touch
+the keyboard. It works with every Vim from 8.0.0000 on.
+
+The clock wakes Vim up once a minute, when the minute changes; once a second
+if you show the seconds. When it is not on the screen, it does nothing.
+
+==============================================================================
+2. USAGE                                                      *ticktalk-usage*
+
+With vim-status-quo, the clock is at the right of the status line, with
+nothing to set. Without it, add it to your own 'statusline': >
+
+    set laststatus=2
+    set statusline=%f\ %m%=%l:%c\ \ %{ticktalk#text()}
+<
+                                                                   *:TickTalk*
+:TickTalk               Show the date and the time, with the seconds.
+
+                                                            *<Plug>(ticktalk)*
+<Plug>(ticktalk)        Normal mode mapping that runs |:TickTalk|.
+
+                                                             *ticktalk#text()*
+ticktalk#text()         The time, as |g:ticktalk_format| says. Calling it from
+                        'statusline' starts the clock.
+
+==============================================================================
+3. OPTIONS                                                  *ticktalk-options*
+
+With vim-tuner, this option is in ":Tuner vim-tick-talk".
+
+                                                           *g:ticktalk_format*
+g:ticktalk_format       What to show, for |strftime()|. Default: '%H:%M'
+                          '%H:%M'          14:05
+                          '%H:%M:%S'       14:05:09
+                          '%I:%M %p'       02:05 PM
+                          '%d/%m %H:%M'    26/12 14:05
+                          '%a %H:%M'       Sat 14:05
+
+The names of the days and months are in the language of |:language|.
+
+To hide the clock in vim-status-quo: >
+    let g:statusquo_hidden = ['clock']
+<
+==============================================================================
+4. LIMITS                                                    *ticktalk-limits*
+
+- The clock waits while you type a ":" command or a search, and while a
+  completion menu is open.
+- The minute may change up to one second late.
+- In 'statusline', Vim takes a text made only of digits for a number: with
+  '%H%M', 0905 shows as 905. This does not happen in vim-status-quo.
+
+ vim:tw=78:ts=8:ft=help:norl:
