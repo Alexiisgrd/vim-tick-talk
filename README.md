@@ -1,5 +1,7 @@
 # vim-tick-talk
 
+English | [French](README.fr.md)
+
 **A clock in the status line** that moves by itself, even when you do not touch
 the keyboard. For every Vim from 8.0 on.
 

@@ -27,10 +27,12 @@ if !exists('g:tuner_registry')
 endif
 let g:tuner_registry['vim-tick-talk'] = {
       \ 'description': 'A clock in the status line, always on time (:TickTalk).',
+      \ 'description_fr': 'Une horloge dans la barre d''etat, toujours a l''heure (:TickTalk).',
       \ 'options': [
       \   {'name': 'ticktalk_format', 'type': 'string', 'default': '%H:%M',
       \    'on_change': 'ticktalk#refresh',
-      \    'description': 'What to show: %H:%M, %H:%M:%S, %I:%M %p, %d/%m %H:%M... (:help strftime())'},
+      \    'description': 'What to show: %H:%M, %H:%M:%S, %I:%M %p, %d/%m %H:%M... (:help strftime())',
+      \    'description_fr': 'Ce qu''il faut afficher : %H:%M, %H:%M:%S, %I:%M %p, %d/%m %H:%M... (:help strftime())'},
       \ ]}
 
 let &cpo = s:save_cpo

@@ -1,0 +1,73 @@
+*ticktalk.txt*  Une horloge dans la barre d'etat.
+
+Auteur :  Alexiisgrd
+Licence : MIT (voir le fichier LICENSE)
+Besoin :  Vim 8.0 ou plus recent, avec |+timers|
+
+==============================================================================
+SOMMAIRE                                                   *ticktalk-contents*
+
+  1. Introduction ............................ |ticktalk-intro|
+  2. Utilisation ............................. |ticktalk-usage|
+  3. Options ................................. |ticktalk-options|
+  4. Limites ................................. |ticktalk-limits|
+
+==============================================================================
+1. INTRODUCTION                                               *ticktalk-intro*
+
+Une horloge dans la barre d'etat, qui avance toute seule, meme quand vous ne
+touchez pas au clavier. Elle marche avec tous les Vim depuis 8.0.0000.
+
+L'horloge reveille Vim une fois par minute, quand la minute change ; une fois
+par seconde si vous affichez les secondes. Quand elle n'est pas a l'ecran,
+elle ne fait rien.
+
+==============================================================================
+2. UTILISATION                                                *ticktalk-usage*
+
+Avec vim-status-quo, l'horloge est a droite de la barre d'etat, sans rien
+regler. Sans lui, ajoutez-la a votre propre 'statusline' : >
+
+    set laststatus=2
+    set statusline=%f\ %m%=%l:%c\ \ %{ticktalk#text()}
+<
+                                                                   *:TickTalk*
+:TickTalk               Afficher la date et l'heure, avec les secondes.
+
+                                                            *<Plug>(ticktalk)*
+<Plug>(ticktalk)        Raccourci du mode normal qui lance |:TickTalk|.
+
+                                                             *ticktalk#text()*
+ticktalk#text()         L'heure, au format de |g:ticktalk_format|. L'appeler
+                        depuis 'statusline' demarre l'horloge.
+
+==============================================================================
+3. OPTIONS                                                  *ticktalk-options*
+
+Avec vim-tuner, cette option est dans ":Tuner vim-tick-talk".
+
+                                                           *g:ticktalk_format*
+g:ticktalk_format       Ce qu'il faut afficher, pour |strftime()|. Defaut :
+                        '%H:%M'
+                          '%H:%M'          14:05
+                          '%H:%M:%S'       14:05:09
+                          '%I:%M %p'       02:05 PM
+                          '%d/%m %H:%M'    26/12 14:05
+                          '%a %H:%M'       Sam 14:05
+
+Les noms des jours et des mois sont dans la langue de |:language|.
+
+Pour cacher l'horloge dans vim-status-quo : >
+    let g:statusquo_hidden = ['clock']
+<
+==============================================================================
+4. LIMITES                                                   *ticktalk-limits*
+
+- L'horloge attend pendant que vous tapez une commande ":" ou une recherche,
+  et tant qu'un menu de completion est ouvert.
+- La minute peut changer avec une seconde de retard au plus.
+- Dans 'statusline', Vim prend un texte fait seulement de chiffres pour un
+  nombre : avec '%H%M', 0905 devient 905. Cela n'arrive pas dans
+  vim-status-quo.
+
+ vim:tw=78:ts=8:ft=help:norl:
