@@ -1,32 +1,32 @@
 # vim-tick-talk
 
-[English](README.md) | Francais
+[English](README.md) | Français
 
-**Une horloge dans la barre d'etat**, qui avance toute seule, meme quand vous
+**Une horloge dans la barre d'état**, qui avance toute seule, même quand vous
 ne touchez pas au clavier. Pour tous les Vim depuis 8.0.
 
 ![l'horloge](assets/demo.gif)
 
-- **A l'heure** : elle change en meme temps que la minute, pas quelques
+- **À l'heure** : elle change en même temps que la minute, pas quelques
   secondes plus tard.
-- **Legere** : Vim se reveille une fois par minute, et jamais quand l'horloge
-  n'est pas a l'ecran.
-- **Discrete** : elle attend pendant que vous tapez une commande ou completez
+- **Légère** : Vim se réveille une fois par minute, et jamais quand l'horloge
+  n'est pas à l'écran.
+- **Discrète** : elle attend pendant que vous tapez une commande ou complétez
   un mot.
 - **Votre format** : 24 ou 12 heures, secondes, date, jour.
 - **Marche avec
   [vim-status-quo](https://github.com/Alexiisgrd/vim-status-quo)**, sans rien
-  regler, ou dans votre propre `'statusline'`.
+  régler, ou dans votre propre `'statusline'`.
 - **Marche avec [vim-tuner](https://github.com/Alexiisgrd/vim-tuner)** : le
-  format se change dans `:Tuner`. Aucun des deux n'est necessaire.
-- **ASCII simple**, et aucune couleur a elle.
-- Testee sur Vim 8.0.0000 et sur Vim 9.
+  format se change dans `:Tuner`. Aucun des deux n'est nécessaire.
+- **ASCII simple**, et aucune couleur à elle.
+- Testée sur Vim 8.0.0000 et sur Vim 9.
 
-## Captures d'ecran
+## Captures d'écran
 
 | Avec vim-status-quo | Vim 8.0.0000, seule, dans `'statusline'` |
 | --- | --- |
-| ![barre d'etat](assets/statusline.png) | ![Vim 8.0](assets/vim80.png) |
+| ![barre d'état](assets/statusline.png) | ![Vim 8.0](assets/vim80.png) |
 
 L'option dans vim-tuner :
 
@@ -34,7 +34,7 @@ L'option dans vim-tuner :
 
 ## Installation
 
-Le depot suit l'organisation habituelle des plugins : toutes les methodes
+Le dépôt suit l'organisation habituelle des plugins : toutes les méthodes
 conviennent.
 
 ### [Pathogen](https://github.com/tpope/vim-pathogen)
@@ -44,11 +44,11 @@ cd ~/.vim/bundle
 git clone https://github.com/Alexiisgrd/vim-tick-talk.git
 ```
 
-Lancez ensuite `:Helptags` une fois pour creer les index de l'aide.
+Lancez ensuite `:Helptags` une fois pour créer les index de l'aide.
 
 ### Paquets natifs de Vim 8
 
-Aucun gestionnaire de plugins n'est necessaire (voir `:help packages`) :
+Aucun gestionnaire de plugins n'est nécessaire (voir `:help packages`) :
 
 ```sh
 mkdir -p ~/.vim/pack/plugins/start
@@ -89,15 +89,15 @@ call dein#add('Alexiisgrd/vim-tick-talk')
 
 Puis `:call dein#install()`.
 
-### A la main
+### À la main
 
 Copiez `plugin/`, `autoload/` et `doc/` dans `~/.vim/` (ou `vimfiles\` sous
 Windows), puis lancez `:helptags ~/.vim/doc`.
 
 ## Utilisation
 
-Avec vim-status-quo, l'horloge est la tout de suite. Sans lui, ajoutez-la a
-votre propre barre d'etat :
+Avec vim-status-quo, l'horloge est là tout de suite. Sans lui, ajoutez-la à
+votre propre barre d'état :
 
 ```vim
 set laststatus=2
@@ -111,7 +111,7 @@ set statusline=%f\ %m%=%l:%c\ \ %{ticktalk#text()}
 Une seule option, le format de `strftime()` :
 
 ```vim
-let g:ticktalk_format = '%H:%M'          " 14:05, par defaut
+let g:ticktalk_format = '%H:%M'          " 14:05, par défaut
 let g:ticktalk_format = '%H:%M:%S'       " 14:05:09
 let g:ticktalk_format = '%I:%M %p'       " 02:05 PM
 let g:ticktalk_format = '%d/%m %H:%M'    " 26/12 14:05
